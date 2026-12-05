@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saskatchewan Physicians for Justice and Peace</title>
+  <style>
+    /* ── Reset ───────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ── Design tokens ───────────────────────────── */
+    :root {
+      --navy:       #1a3560;
+      --blue:       #2a5298;
+      --olive:      #4a7a3a;
+      --olive-pale: #dde8d8;
+      --sky:        #a8c4e8;
+      --bg:         #f7f6f2;
+      --text:       #2c2c2c;
+      --sans:       -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --serif:      Georgia, 'Times New Roman', serif;
+    }
+
+    body {
+      font-family: var(--serif);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+    }
+
+    /* ── Header: logo + title side-by-side ───────── */
+    header {
+      background: var(--navy);
+      padding: 2.5rem 2rem;
+    }
+
+    .header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    header img {
+      flex-shrink: 0;
+      width: 110px;
+      height: auto;
+      background: #fff;
+      border-radius: 10px;
+      padding: 0.6rem;
+      box-shadow: 0 3px 16px rgba(0,0,0,0.4);
+    }
+
+    .header-text h1 {
+      font-family: var(--sans);
+      font-size: clamp(1.25rem, 3.2vw, 1.95rem);
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: 0.01em;
+      line-height: 1.25;
+    }
+
+    .abbr-tag {
+      display: inline-block;
+      margin-top: 0.55rem;
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--sky);
+      border: 1px solid rgba(168,196,232,0.45);
+      border-radius: 3px;
+      padding: 0.15em 0.65em;
+    }
+
+    @media (max-width: 540px) {
+      .header-inner { flex-direction: column; text-align: center; gap: 1rem; }
+      header img { width: 90px; }
+    }
+
+    /* ── Stats bar ───────────────────────────────── */
+    .stats {
+      background: color-mix(in srgb, var(--navy) 90%, #000);
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .stats-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    }
+
+    .stat-item {
+      padding: 1.3rem 1.2rem;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .stat-item:last-child { border-right: none; }
+
+    .stat-number {
+      display: block;
+      font-family: var(--sans);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1;
+    }
+
+    .stat-label {
+      display: block;
+      margin-top: 0.3rem;
+      font-family: var(--sans);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--sky);
+      opacity: 0.8;
+    }
+
+    /* ── Olive accent strip ──────────────────────── */
+    .accent-strip {
+      height: 4px;
+      background: linear-gradient(to right, var(--olive), #6aaa52, var(--olive));
+    }
+
+    /* ── Main content ────────────────────────────── */
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem 4.5rem;
+    }
+
+    .section-label {
+      font-family: var(--sans);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--olive);
+      margin-bottom: 1.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-label:not(:first-child) { margin-top: 3.2rem; }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      max-width: 220px;
+      height: 1px;
+      background: var(--olive-pale);
+    }
+
+    main p {
+      margin-bottom: 1.7rem;
+      font-size: 1.05rem;
+      color: #333;
+    }
+
+    main p:first-of-type::first-letter {
+      font-size: 3.2rem;
+      float: left;
+      line-height: 0.85;
+      margin: 0.08em 0.1em 0 0;
+      color: var(--navy);
+      font-weight: bold;
+    }
+
+    /* ── Links ───────────────────────────────────── */
+    a {
+      color: var(--blue);
+      text-decoration: underline;
+      text-decoration-color: var(--olive);
+      text-underline-offset: 3px;
+      transition: color 0.2s, text-decoration-color 0.2s;
+    }
+
+    a:hover {
+      color: var(--olive);
+      text-decoration-color: var(--blue);
+    }
+
+    /* ── Footer ──────────────────────────────────── */
+    footer {
+      background: var(--navy);
+      color: var(--sky);
+      text-align: center;
+      padding: 1.4rem 1rem;
+      font-family: var(--sans);
+      font-size: 0.82rem;
+    }
+
+    footer p { opacity: 0.7; }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="header-inner">
+      <img src="sask-peace.png"
+        alt="Saskatchewan Physicians for Justice and Peace logo — a dove with a stethoscope carrying an olive branch">
+      <div class="header-text">
+        <h1>Saskatchewan Physicians for Justice and Peace</h1>
+        <span class="abbr-tag">SKPJP</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="stats">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <span class="stat-number">75,000+</span>
+        <span class="stat-label">Palestinians killed</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">1,700+</span>
+        <span class="stat-label">Medical colleagues killed</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">Since Oct. 2023</span>
+        <span class="stat-label">Ongoing in Gaza</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="accent-strip"></div>
+
+  <main>
+    <p class="section-label">Who We Are</p>
+    <p>
+      Saskatchewan Physicians for Justice and Peace (SKPJP) is a physician-led initiative committed to public
+      advocacy and collective action to oppose violence, defend human rights and international law, and promote
+      just solutions for those suffering oppression, genocide, war crimes, and crimes against humanity.
+    </p>
+    <p>
+      The organization was formed in response to the ongoing genocide in Gaza, the longstanding oppression of the
+      Palestinian people, and Israel's illegal occupation and threatened annexation of Palestinian land. The
+      devastating humanitarian crisis in Sudan, where widespread killing, starvation, and forced displacement
+      continue, further underscored the urgent need to oppose these ongoing injustices. Our concerns extend beyond
+      these conflicts to other regions where human rights and international law are violated and civilian
+      populations endure violence, oppression, and profound suffering.
+    </p>
+
+    <p class="section-label">Background and Why We Speak Out</p>
+    <p>
+      Since October 2023, more than 75,000 Palestinians, including 22,000 children, and other non-combatants, have
+      been killed by Israeli military forces. Many more have suffered life-altering injuries, hunger,
+      displacement, and the destruction of their homes and communities. The destruction of Gaza's healthcare
+      system and other critical infrastructure has compounded this humanitarian catastrophe.
+    </p>
+    <p>
+      Among those killed are approximately 1,700 of our medical colleagues, including doctors, nurses, and
+      ambulance attendants. Many have been targeted while providing medical care or in their homes. Others have
+      been imprisoned and subjected to daily torture and inhumane conditions. These attacks on healthcare workers
+      and facilities represent grave violations of international humanitarian law and are of particular concern to
+      us as members of the medical profession.
+    </p>
+    <p>
+      The suffering of Palestinians is not confined to Gaza. In the occupied West Bank, over 1,000 Palestinians
+      have been killed by Jewish settlers and Israeli Security Forces, since October of 2023. On a daily basis,
+      they continue to face violence, dispossession, and the expansion of Israeli settlements onto their lands. In
+      2024, the International Court of Justice determined that Israel's continued presence in the occupied
+      Palestinian territory is unlawful and that its occupation must end. Nevertheless, settlement expansion and
+      annexation continue.
+    </p>
+
+    <p class="section-label">Our Responsibility as Physicians</p>
+    <p>
+      As physicians, our responsibility extends beyond treating illness and injury. We recognize the profound and
+      lasting health consequences of violence, oppression, inequality, displacement, and the denial of basic human
+      rights. We believe that peace and justice are fundamental determinants of health and that advocating for
+      both is an essential part of our professional and ethical responsibility.
+    </p>
+    <p>
+      We also have a particular responsibility to our medical colleagues around the world who have been killed,
+      imprisoned, tortured, or otherwise prevented from providing care to those in need. The deliberate targeting
+      of healthcare workers and facilities undermines the fundamental principles of medical neutrality and the
+      right of all people to receive healthcare, particularly during armed conflict.
+    </p>
+    <p>
+      We can no longer remain silent in the face of these ongoing atrocities, violations of international
+      humanitarian law, and the systematic denial of human rights. As healthcare professionals and individuals
+      committed to human dignity, the rule of law, and the right of all people to live in peace and security, we
+      believe it is imperative that we speak out and advocate for meaningful action.
+    </p>
+
+    <p class="section-label">Our Mission and Activities</p>
+    <p>
+      SKPJP seeks to provide a forum for dialogue, evidence-based education, public advocacy, and collaboration.
+      Through these activities, we aim to raise awareness, challenge injustice, support humanitarian principles,
+      and contribute to efforts toward peaceful and just resolutions of ongoing conflicts.
+    </p>
+    <p>
+      We meet virtually on a monthly basis to discuss current events, share educational resources, coordinate
+      advocacy initiatives, and plan activities. We also maintain a regularly updated collection of
+      <a href="https://example.com/educational-material" target="_blank" rel="noopener noreferrer">educational
+        materials</a>
+      to help members and the wider community better understand the historical, political, humanitarian, and
+      legal dimensions of these conflicts.
+    </p>
+
+    <p class="section-label">Join Us</p>
+    <p>
+      We welcome physicians and all other healthcare workers who share our commitment to justice, peace, human
+      rights, and international law. We invite you to join us, participate in our discussions, contribute to our
+      educational and advocacy efforts, and help organize activities that give a collective voice to our
+      concerns.
+    </p>
+    <p>
+      Our silence, in the face of such profound injustices, is not an option. We believe that, as healthcare
+      professionals dedicated to preventing suffering and protecting human life, we have both the opportunity and
+      the responsibility to speak out.
+    </p>
+    <p>
+      Please join Saskatchewan Physicians for Justice and Peace and help us make a difference.
+    </p>
+    <p>
+      Contact Saskatchewan Physicians for Justice and Peace at
+      <a href="mailto:saskpjp@proton.me">saskpjp@proton.me</a>
+    </p>
+  </main>
+
+  <footer>
+    <p>&copy; Saskatchewan Physicians for Justice and Peace</p>
+  </footer>
+
+</body>
+
+</html>

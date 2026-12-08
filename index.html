@@ -74,14 +74,17 @@
       gap: 2rem;
     }
 
-    header img {
-      flex-shrink: 0;
-      width: 110px;
-      height: auto;
+    header .logo-wrapper {
       background: #fff;
       border-radius: 10px;
       padding: 0.6rem;
       box-shadow: 0 3px 16px rgba(0,0,0,0.4);
+    }
+
+    header img {
+      flex-shrink: 0;
+      width: 96px;
+      height: 84px;
     }
 
     .header-text h1 {
@@ -237,9 +240,11 @@
 
   <header>
     <div class="header-inner">
-      <img src="sask-peace.jpeg"
-        alt="Saskatchewan Physicians for Justice and Peace logo — a dove with a stethoscope carrying an olive branch"
-        width="110" height="110">
+      <div class="logo-wrapper">
+        <img src="sask-peace.jpeg"
+          alt="Saskatchewan Physicians for Justice and Peace logo — a dove with a stethoscope carrying an olive branch"
+          width="110" height="110">
+      </div>
       <div class="header-text">
         <h1>Saskatchewan Physicians for Justice and Peace</h1>
         <span class="abbr-tag">SKPJP</span>
